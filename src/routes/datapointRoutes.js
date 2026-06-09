@@ -3,6 +3,9 @@ const router  = express.Router()
 
 const datapointController = require("../controllers/datapointController")
 
+// GET /api/datapoints/simulated-tags  →  list dummy tags for simulation widgets
+router.get("/simulated-tags", datapointController.getSimulatedTags)
+
 // GET /api/datapoints/components  →  definisi semua jenis komponen
 // (harus didefinisikan SEBELUM route dengan :komponen agar tidak bertabrakan)
 router.get("/components", datapointController.getComponentDefinitions)

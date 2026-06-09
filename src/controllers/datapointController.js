@@ -1,5 +1,23 @@
 const datapointService = require("../services/datapointService")
 
+exports.getSimulatedTags = async (req, res) => {
+  try {
+    const dummyTags = [
+      { tag: 'load_generator_1', label: 'Generator 1 Load (Numeric)' },
+      { tag: 'voltage_bus_a', label: 'Bus A Voltage (Numeric)' },
+      { tag: 'current_line_1', label: 'Line 1 Current (Numeric)' },
+      { tag: 'frequency_grid', label: 'Grid Frequency (Numeric)' },
+      { tag: 'pump_status_main', label: 'Main Pump Status (Text)' },
+      { tag: 'breaker_status_tie', label: 'Tie Breaker Status (Text)' },
+      { tag: 'compressor_status', label: 'Compressor Status (Text)' }
+    ];
+    res.json(dummyTags);
+  } catch (error) {
+    console.error("Error in getSimulatedTags:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
 /**
  * GET /api/datapoints
  *
